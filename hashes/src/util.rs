@@ -88,9 +88,10 @@ macro_rules! engine_input_impl(
         #[cfg(hashes_fuzz)]
         fn input(&mut self, inp: &[u8]) {
             for c in inp {
-                self.buffer[0] ^= *c;
+                let buf_idx = self.length % <Self as crate::HashEngine>::BLOCK_SIZE;
+                self.buffer[buf_idx] ^= *c;
+                self.length += 1;
             }
-            self.length += inp.len();
         }
     )
 );
